@@ -14,7 +14,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +28,8 @@ import net.wurstclient.settings.CheckboxSetting;
 import net.wurstclient.settings.EnumSetting;
 import net.wurstclient.settings.SliderSetting;
 import net.wurstclient.settings.SliderSetting.ValueDisplay;
+import net.wurstclient.settings.filterlists.AutoSwordFilterList;
+import net.wurstclient.settings.filterlists.EntityFilterList;
 import net.wurstclient.util.EntityUtils;
 import net.wurstclient.util.ItemUtils;
 
@@ -50,6 +51,8 @@ public final class AutoSwordHack extends Hack implements UpdateListener
 		"description.wurst.setting.autosword.release_time", 10, 1, 200, 1,
 		ValueDisplay.INTEGER.withSuffix(" ticks").withLabel(1, "1 tick"));
 	
+	private final EntityFilterList entityFilters = AutoSwordFilterList.create();
+	
 	private int oldSlot;
 	private int timer;
 	
@@ -62,6 +65,7 @@ public final class AutoSwordHack extends Hack implements UpdateListener
 		addSetting(maxDpsLoss);
 		addSetting(switchBack);
 		addSetting(releaseTime);
+		entityFilters.forEach(this::addSetting);
 	}
 	
 	@Override
@@ -85,8 +89,8 @@ public final class AutoSwordHack extends Hack implements UpdateListener
 		{
 			Entity entity = entityHitResult.getEntity();
 			
-			if(entity instanceof LivingEntity
-				&& EntityUtils.IS_ATTACKABLE_MELEE.test(entity))
+			if(EntityUtils.IS_ATTACKABLE_MELEE.test(entity)
+				&& entityFilters.testOne(entity))
 				setSlot(entity);
 		}
 		
