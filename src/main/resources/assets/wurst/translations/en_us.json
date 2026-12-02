@@ -396,6 +396,7 @@
   "description.wurst.setting.generic.attack_priority.angle_dist": "A hybrid of Angle and Distance. This is usually the best at figuring out what you want to aim at.",
   "description.wurst.setting.generic.attack_priority.health": "Attacks the weakest entity.",
   "description.wurst.setting.generic.attack_speed": "Attack speed in clicks per second.\n0 = dynamically adjusts the speed to match your attack cooldown.",
+  "description.wurst.setting.generic.attack_speed_randomization": "Helps you bypass anti-cheat plugins by varying the delay between attacks.\n\n±100ms is recommended for Vulcan.\n\n0 (off) is fine for NoCheat+, AAC, Grim, Verus, Spartan, and vanilla servers.",
   "description.wurst.setting.generic.attack_swing_mining": "How %s should swing your hand when mining.",
   "description.wurst.setting.generic.attack_swing_combat": "How %s should swing your hand when attacking.",
   "description.wurst.setting.generic.face_target.off": "Don't face the target at all. Will be detected by anti-cheat plugins.",
