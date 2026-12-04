@@ -15,6 +15,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.wurstclient.Category;
 import net.wurstclient.events.HandleInputListener;
 import net.wurstclient.events.MouseUpdateListener;
@@ -26,6 +27,7 @@ import net.wurstclient.settings.AimAtSetting;
 import net.wurstclient.settings.AimAtSetting.AimAt;
 import net.wurstclient.settings.AttackPrioritySetting;
 import net.wurstclient.settings.AttackPrioritySetting.AttackPriority;
+import net.wurstclient.settings.AttackRangeModeSetting;
 import net.wurstclient.settings.AttackSpeedRandomizationSetting;
 import net.wurstclient.settings.AttackSpeedSliderSetting;
 import net.wurstclient.settings.AttackSwingSetting;
@@ -34,6 +36,7 @@ import net.wurstclient.settings.CheckboxSetting;
 import net.wurstclient.settings.FovSliderSetting;
 import net.wurstclient.settings.SliderSetting;
 import net.wurstclient.settings.SliderSetting.ValueDisplay;
+import net.wurstclient.settings.WaitForRotPacketSetting;
 import net.wurstclient.settings.filterlists.EntityFilterList;
 import net.wurstclient.settings.filters.*;
 import net.wurstclient.util.BlockUtils;
@@ -48,6 +51,9 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 {
 	private final SliderSetting range =
 		new SliderSetting("Range", 4.25, 1, 4.25, 0.05, ValueDisplay.DECIMAL);
+	
+	private final AttackRangeModeSetting rangeMode =
+		new AttackRangeModeSetting();
 	
 	private final AttackSpeedSliderSetting speed =
 		new AttackSpeedSliderSetting();
@@ -78,6 +84,9 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 	private final AttackSwingSetting attackSwing = AttackSwingSetting
 		.withoutOffOption(AttackSwingSetting.genericCombatDescription(this),
 			AttackSwing.CLIENT);
+	
+	private final WaitForRotPacketSetting waitForRotPacket =
+		new WaitForRotPacketSetting();
 	
 	private final CheckboxSetting damageIndicator = new CheckboxSetting(
 		"Damage indicator",
@@ -126,6 +135,7 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 		setCategory(Category.COMBAT);
 		
 		addSetting(range);
+		addSetting(rangeMode);
 		addSetting(speed);
 		addSetting(speedRandMS);
 		addSetting(rotationSpeed);
@@ -134,6 +144,7 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 		addSetting(aimAt);
 		addSetting(ignoreMouseInput);
 		addSetting(attackSwing);
+		addSetting(waitForRotPacket);
 		addSetting(damageIndicator);
 		
 		entityFilters.forEach(this::addSetting);
@@ -222,8 +233,12 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 		if(target == null || MC.player.isUsingItem())
 			return;
 		
-		if(!RotationUtils.isFacingBoxServerSide(target.getBoundingBox(),
-			range.getValue()))
+		Vec3 hitPoint = RotationUtils.raycastBox(waitForRotPacket.getRotation(),
+			target.getBoundingBox());
+		if(hitPoint == null)
+			return;
+		
+		if(rangeMode.getDistanceSq(target, hitPoint) > range.getValueSq())
 			return;
 		
 		// attack entity
