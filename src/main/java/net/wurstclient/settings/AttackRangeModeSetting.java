@@ -7,6 +7,8 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
+
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.wurstclient.WurstClient;
@@ -59,8 +61,8 @@ public final class AttackRangeModeSetting
 		private AttackRangeMode(String name)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 		}
 		
 		public double getDistanceSq(Entity target, Vec3 hitPoint)

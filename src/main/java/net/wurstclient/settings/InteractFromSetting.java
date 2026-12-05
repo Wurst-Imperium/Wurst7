@@ -7,6 +7,8 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
+
 import net.wurstclient.hack.Hack;
 import net.wurstclient.util.text.WText;
 
@@ -22,7 +24,7 @@ public final class InteractFromSetting
 	private static WText buildDescription(Hack hack)
 	{
 		WText text = WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".interact_from");
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".interact_from");
 		
 		for(InteractFrom value : InteractFrom.values())
 			text = text
@@ -46,8 +48,8 @@ public final class InteractFromSetting
 		private InteractFrom(String name)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 		}
 		
 		@Override
