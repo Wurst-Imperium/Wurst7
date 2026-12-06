@@ -5,7 +5,8 @@
   "mixins": [],
   "client": [
     "MouseHandlerMixin",
-    "ScreenMixin"
+    "ScreenMixin",
+    "WindowMixin"
   ],
   "injectors": {
     "defaultRequire": 1
