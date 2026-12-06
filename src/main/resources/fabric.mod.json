@@ -26,7 +26,7 @@
   "accessWidener": "wurst.accesswidener",
   "depends": {
     "fabricloader": ">=0.18.3",
-    "fabric-api": ">=0.167.1",
+    "fabric-api": ">=0.169.1",
     "minecraft": "~26.4-pre.1",
     "java": ">=25"
   },
