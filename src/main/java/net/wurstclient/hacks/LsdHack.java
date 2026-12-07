@@ -8,7 +8,6 @@
 package net.wurstclient.hacks;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
 import net.wurstclient.Category;
 import net.wurstclient.hack.DontSaveState;
 import net.wurstclient.hack.Hack;
@@ -23,29 +22,5 @@ public final class LsdHack extends Hack
 	{
 		super("LSD");
 		setCategory(Category.FUN);
-	}
-	
-	@Override
-	protected void onEnable()
-	{
-		WURST.getHax().remoteViewHack.setEnabled(false);
-		
-		if(!(MC.getCameraEntity() instanceof Player))
-		{
-			setEnabled(false);
-			return;
-		}
-		
-		if(MC.gameRenderer.currentPostEffect() != null)
-			MC.gameRenderer.clearPostEffect();
-		
-		MC.gameRenderer.setPostEffect(LSD_POST_EFFECT);
-	}
-	
-	@Override
-	protected void onDisable()
-	{
-		if(MC.gameRenderer.currentPostEffect() != null)
-			MC.gameRenderer.clearPostEffect();
 	}
 }

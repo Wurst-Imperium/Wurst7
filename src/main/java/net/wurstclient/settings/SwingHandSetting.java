@@ -7,6 +7,7 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
 import java.util.function.Consumer;
 
 import net.minecraft.client.Minecraft;
@@ -73,7 +74,7 @@ public final class SwingHandSetting
 	private static WText hackDescription(Hack hack)
 	{
 		return WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".swing_hand");
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".swing_hand");
 	}
 	
 	public void swing(InteractionHand hand)
@@ -114,8 +115,8 @@ public final class SwingHandSetting
 		private SwingHand(String name, Consumer<InteractionHand> swing)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 			this.swing = swing;
 		}
 		

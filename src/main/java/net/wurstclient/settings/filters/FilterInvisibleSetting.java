@@ -7,6 +7,8 @@
  */
 package net.wurstclient.settings.filters;
 
+import java.util.Locale;
+
 import net.minecraft.world.entity.Entity;
 import net.wurstclient.hack.Hack;
 import net.wurstclient.util.text.WText;
@@ -21,7 +23,8 @@ public final class FilterInvisibleSetting extends EntityFilterCheckbox
 	public FilterInvisibleSetting(Hack hack, boolean checked)
 	{
 		this(WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".filter_invisible"), checked);
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".filter_invisible"),
+			checked);
 	}
 	
 	@Override

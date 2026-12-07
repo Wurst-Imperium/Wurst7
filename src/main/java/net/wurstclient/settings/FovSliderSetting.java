@@ -7,6 +7,7 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -44,7 +45,7 @@ public final class FovSliderSetting extends SliderSetting
 	private static WText hackDescription(Hack hack)
 	{
 		return WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".fov");
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".fov");
 	}
 	
 	@Override
