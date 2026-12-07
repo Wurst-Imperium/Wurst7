@@ -16,6 +16,7 @@ accessible	method	net/minecraft/world/entity/animal/fox/Fox	getTrustedEntities	(
 accessible	method	net/minecraft/world/entity/animal/frog/Tadpole	setAgeLocked	(Z)V
 accessible	method	net/minecraft/world/entity/player/Player	canGlide	()Z
 accessible	method	net/minecraft/world/entity/projectile/FishingHook	calculateOpenWater	(Lnet/minecraft/core/BlockPos;)Z
+accessible	field	com/mojang/blaze3d/platform/MonitorManager	monitors	Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;
 accessible	field	net/minecraft/client/ClientClockManager	clocks	Ljava/util/Map;
 accessible	field	net/minecraft/client/Minecraft	rightClickDelay	I
 accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	guiRenderState	Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
