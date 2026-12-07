@@ -7,6 +7,7 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
 import java.util.function.Function;
 
 import net.minecraft.world.entity.Entity;
@@ -41,7 +42,7 @@ public final class AimAtSetting extends EnumSetting<AimAtSetting.AimAt>
 	private static WText hackDescription(Hack hack)
 	{
 		return WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".aim_at");
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".aim_at");
 	}
 	
 	public Vec3 getAimPoint(Entity e)
@@ -120,8 +121,8 @@ public final class AimAtSetting extends EnumSetting<AimAtSetting.AimAt>
 		private AimAt(String name, Function<Entity, Vec3> aimFunction)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 			this.aimFunction = aimFunction;
 		}
 		

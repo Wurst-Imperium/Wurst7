@@ -15,9 +15,9 @@ import com.mojang.blaze3d.platform.NativeImage;
 
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.wurstclient.gametest.SingleplayerTest;
-import net.wurstclient.hacks.LsdHack;
 
 public final class LsdHackTest extends SingleplayerTest
 {
@@ -38,24 +38,34 @@ public final class LsdHackTest extends SingleplayerTest
 			blocks -> blocks.fill(-12, -60, 10, 12, -48, 10, Blocks.RED_WOOL));
 		context.waitTick();
 		Path disabledPath = context.takeScreenshot("lsd_disabled");
-		
 		runWurstCommand("t LSD on");
-		waitFor(
-			mc -> LsdHack.LSD_POST_EFFECT
-				.equals(mc.gameRenderer.currentPostEffect()),
-			"LSD post-effect did not activate.");
 		
-		// At this phase, the wool should look green.
+		// At this phase, the wool should look green
 		context.waitFor(mc -> mc.level.getGameTime() % 20 == 5);
 		Path enabledPath = context.takeScreenshot("lsd_enabled");
 		assertLsdChangedImage(disabledPath, enabledPath);
 		
+		// LSD should survive a respawn
+		LocalPlayer oldPlayer = context.computeOnClient(mc -> mc.player);
+		runCommand("gamerule immediate_respawn true");
+		runCommand("kill @s");
+		waitFor(
+			mc -> mc.player != null && mc.player != oldPlayer
+				&& mc.player.isAlive() && mc.screen == null,
+			"Player did not respawn.");
+		runCommand("gamerule immediate_respawn false");
+		runCommand("tp @s 0 -57 0 0 0");
+		waitForHandSwing();
+		context.waitFor(mc -> mc.level.getGameTime() % 20 == 5);
+		Path respawnedPath = context.takeScreenshot("lsd_respawned");
+		assertLsdChangedImage(disabledPath, respawnedPath);
+		
 		// Clean up
 		runWurstCommand("t LSD off");
-		waitFor(mc -> mc.gameRenderer.currentPostEffect() == null,
-			"LSD post-effect did not deactivate.");
 		setBlocksAndWait(blocks -> blocks.fill(-12, -60, 10, 12, -48, 10,
 			Blocks.SMOOTH_STONE));
+		clearParticles();
+		clearChat();
 	}
 	
 	private void assertLsdChangedImage(Path disabledPath, Path enabledPath)

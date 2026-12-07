@@ -7,6 +7,7 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
 import java.util.function.Consumer;
 
 import net.minecraft.world.phys.Vec3;
@@ -62,7 +63,7 @@ public final class FaceTargetSetting
 	private static WText hackDescription(Hack hack)
 	{
 		return WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".face_target");
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".face_target");
 	}
 	
 	public void face(Vec3 v)
@@ -107,8 +108,8 @@ public final class FaceTargetSetting
 		private FaceTarget(String name, Consumer<Vec3> face)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 			this.face = face;
 		}
 		
