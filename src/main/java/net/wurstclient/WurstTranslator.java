@@ -14,6 +14,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.IllegalFormatException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiConsumer;
@@ -171,7 +172,7 @@ public class WurstTranslator implements ResourceManagerReloadListener
 		// Weird bug: Some users have their language set to "en_US" instead of
 		// "en_us" for some reason. Last seen in 1.21.
 		String mainLangCode = Minecraft.getInstance().getLanguageManager()
-			.getSelected().toLowerCase();
+			.getSelected().toLowerCase(Locale.ROOT);
 		
 		ArrayList<String> langCodes = new ArrayList<>();
 		langCodes.add("en_us");

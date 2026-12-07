@@ -7,6 +7,7 @@
  */
 package net.wurstclient.hacks.mobspawnesp;
 
+import java.util.Locale;
 import java.util.function.Function;
 
 import net.minecraft.client.Minecraft;
@@ -75,8 +76,8 @@ public final class HitboxCheckSetting
 		private HitboxCheck(String name, Function<BlockPos, Boolean> check)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 			this.check = check;
 		}
 		

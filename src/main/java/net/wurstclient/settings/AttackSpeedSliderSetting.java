@@ -65,16 +65,19 @@ public final class AttackSpeedSliderSetting extends SliderSetting
 	
 	public void updateTimer()
 	{
+		if(getValue() <= 0)
+			return;
+		
 		if(tickTimer >= 0)
 			tickTimer -= 50;
 	}
 	
 	public boolean isTimeToAttack()
 	{
-		double value = getValue();
-		if(value <= 0 && WurstClient.MC.player.getAttackStrengthScale(0) < 1)
-			return false;
+		if(getValue() > 0)
+			return tickTimer <= 0;
 		
-		return tickTimer <= 0;
+		float delayTicks = Math.max(0, tickTimer) / 50F;
+		return WurstClient.MC.player.getAttackStrengthScale(-delayTicks) >= 1;
 	}
 }
