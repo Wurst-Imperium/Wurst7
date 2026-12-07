@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [],
   "client": [
-    "ScreenMixin"
+    "MouseHandlerMixin",
+    "ScreenMixin",
+    "WindowMixin"
   ],
   "injectors": {
     "defaultRequire": 1

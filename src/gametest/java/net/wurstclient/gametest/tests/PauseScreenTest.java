@@ -43,6 +43,7 @@ public final class PauseScreenTest extends SingleplayerTest
 		input.pressKey(InputConstants.KEY_ESCAPE);
 		
 		logger.info("Opening statistics screen");
+		input.setCursorPos(0, 0);
 		context.clickScreenButton("gui.stats");
 		context.waitFor(mc -> mc.gui.screen() instanceof StatsScreen statsScreen
 			&& !statsScreen.isLoading);
