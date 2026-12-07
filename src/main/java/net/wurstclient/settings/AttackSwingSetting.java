@@ -7,6 +7,8 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.world.InteractionHand;
@@ -71,7 +73,7 @@ public final class AttackSwingSetting
 	private static WText hackDescription(Hack hack)
 	{
 		return WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".attack_swing");
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".attack_swing");
 	}
 	
 	public void swing()
@@ -115,8 +117,8 @@ public final class AttackSwingSetting
 		private AttackSwing(String name, Runnable swing)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 			this.swing = swing;
 		}
 		

@@ -7,6 +7,8 @@
  */
 package net.wurstclient.settings;
 
+import java.util.Locale;
+
 import net.wurstclient.hack.Hack;
 import net.wurstclient.util.text.WText;
 
@@ -56,7 +58,7 @@ public final class TakeItemsFromSetting
 	private static WText hackDescription(Hack hack)
 	{
 		return WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".take_items_from");
+			+ hack.getName().toLowerCase(Locale.ROOT) + ".take_items_from");
 	}
 	
 	public int getMaxInvSlot()
@@ -94,8 +96,8 @@ public final class TakeItemsFromSetting
 		private TakeItemsFrom(String name, int maxInvSlot)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 			this.maxInvSlot = maxInvSlot;
 		}
 		
