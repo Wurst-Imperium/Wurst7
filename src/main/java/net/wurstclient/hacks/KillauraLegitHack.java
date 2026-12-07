@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.wurstclient.Category;
 import net.wurstclient.events.HandleInputListener;
 import net.wurstclient.events.MouseUpdateListener;
@@ -27,6 +28,8 @@ import net.wurstclient.settings.AimAtSetting;
 import net.wurstclient.settings.AimAtSetting.AimAt;
 import net.wurstclient.settings.AttackPrioritySetting;
 import net.wurstclient.settings.AttackPrioritySetting.AttackPriority;
+import net.wurstclient.settings.AttackRangeModeSetting;
+import net.wurstclient.settings.AttackSpeedRandomizationSetting;
 import net.wurstclient.settings.AttackSpeedSliderSetting;
 import net.wurstclient.settings.CheckboxSetting;
 import net.wurstclient.settings.FovSliderSetting;
@@ -34,6 +37,7 @@ import net.wurstclient.settings.SliderSetting;
 import net.wurstclient.settings.SliderSetting.ValueDisplay;
 import net.wurstclient.settings.SwingHandSetting;
 import net.wurstclient.settings.SwingHandSetting.SwingHand;
+import net.wurstclient.settings.WaitForRotPacketSetting;
 import net.wurstclient.settings.filterlists.EntityFilterList;
 import net.wurstclient.settings.filters.*;
 import net.wurstclient.util.BlockUtils;
@@ -49,17 +53,14 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 	private final SliderSetting range =
 		new SliderSetting("Range", 4.25, 1, 4.25, 0.05, ValueDisplay.DECIMAL);
 	
+	private final AttackRangeModeSetting rangeMode =
+		new AttackRangeModeSetting();
+	
 	private final AttackSpeedSliderSetting speed =
 		new AttackSpeedSliderSetting();
 	
-	private final SliderSetting speedRandMS =
-		new SliderSetting("Speed randomization",
-			"Helps you bypass anti-cheat plugins by varying the delay between"
-				+ " attacks.\n\n" + "\u00b1100ms is recommended for Vulcan.\n\n"
-				+ "0 (off) is fine for NoCheat+, AAC, Grim, Verus, Spartan, and"
-				+ " vanilla servers.",
-			100, 0, 1000, 50, ValueDisplay.INTEGER.withPrefix("\u00b1")
-				.withSuffix("ms").withLabel(0, "off"));
+	private final AttackSpeedRandomizationSetting speedRandMS =
+		new AttackSpeedRandomizationSetting();
 	
 	private final SliderSetting rotationSpeed =
 		new SliderSetting("Rotation Speed", 600, 10, 3600, 10,
@@ -84,6 +85,9 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 	private final SwingHandSetting swingHand =
 		SwingHandSetting.withoutOffOption(
 			SwingHandSetting.genericCombatDescription(this), SwingHand.CLIENT);
+	
+	private final WaitForRotPacketSetting waitForRotPacket =
+		new WaitForRotPacketSetting();
 	
 	private final CheckboxSetting damageIndicator = new CheckboxSetting(
 		"Damage indicator",
@@ -132,6 +136,7 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 		setCategory(Category.COMBAT);
 		
 		addSetting(range);
+		addSetting(rangeMode);
 		addSetting(speed);
 		addSetting(speedRandMS);
 		addSetting(rotationSpeed);
@@ -140,6 +145,7 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 		addSetting(aimAt);
 		addSetting(ignoreMouseInput);
 		addSetting(swingHand);
+		addSetting(waitForRotPacket);
 		addSetting(damageIndicator);
 		
 		entityFilters.forEach(this::addSetting);
@@ -228,8 +234,12 @@ public final class KillauraLegitHack extends Hack implements UpdateListener,
 		if(target == null || MC.player.isUsingItem())
 			return;
 		
-		if(!RotationUtils.isFacingBoxServerSide(target.getBoundingBox(),
-			range.getValue()))
+		Vec3 hitPoint = RotationUtils.raycastBox(waitForRotPacket.getRotation(),
+			target.getBoundingBox());
+		if(hitPoint == null)
+			return;
+		
+		if(rangeMode.getDistanceSq(target, hitPoint) > range.getValueSq())
 			return;
 		
 		// attack entity
