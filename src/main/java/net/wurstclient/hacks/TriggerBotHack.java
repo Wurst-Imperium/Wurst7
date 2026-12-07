@@ -11,18 +11,22 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.wurstclient.Category;
 import net.wurstclient.SearchTags;
 import net.wurstclient.events.HandleInputListener;
 import net.wurstclient.events.PreMotionListener;
 import net.wurstclient.hack.Hack;
 import net.wurstclient.mixinterface.IKeyMapping;
+import net.wurstclient.settings.AttackRangeModeSetting;
+import net.wurstclient.settings.AttackSpeedRandomizationSetting;
 import net.wurstclient.settings.AttackSpeedSliderSetting;
 import net.wurstclient.settings.AttackSwingSetting;
 import net.wurstclient.settings.AttackSwingSetting.AttackSwing;
 import net.wurstclient.settings.CheckboxSetting;
 import net.wurstclient.settings.SliderSetting;
 import net.wurstclient.settings.SliderSetting.ValueDisplay;
+import net.wurstclient.settings.WaitForRotPacketSetting;
 import net.wurstclient.settings.filterlists.EntityFilterList;
 import net.wurstclient.util.EntityUtils;
 import net.wurstclient.util.RotationUtils;
@@ -35,20 +39,20 @@ public final class TriggerBotHack extends Hack
 	private final SliderSetting range =
 		new SliderSetting("Range", 4.25, 1, 6, 0.05, ValueDisplay.DECIMAL);
 	
+	private final AttackRangeModeSetting rangeMode =
+		new AttackRangeModeSetting();
+	
 	private final AttackSpeedSliderSetting speed =
 		new AttackSpeedSliderSetting();
 	
-	private final SliderSetting speedRandMS =
-		new SliderSetting("Speed randomization",
-			"Helps you bypass anti-cheat plugins by varying the delay between"
-				+ " attacks.\n\n" + "\u00b1100ms is recommended for Vulcan.\n\n"
-				+ "0 (off) is fine for NoCheat+, AAC, Grim, Verus, Spartan, and"
-				+ " vanilla servers.",
-			100, 0, 1000, 50, ValueDisplay.INTEGER.withPrefix("\u00b1")
-				.withSuffix("ms").withLabel(0, "off"));
+	private final AttackSpeedRandomizationSetting speedRandMS =
+		new AttackSpeedRandomizationSetting();
 	
 	private final AttackSwingSetting attackSwing =
 		new AttackSwingSetting(this, AttackSwing.CLIENT);
+	
+	private final WaitForRotPacketSetting waitForRotPacket =
+		new WaitForRotPacketSetting();
 	
 	private final CheckboxSetting attackWhileBlocking =
 		new CheckboxSetting("Attack while blocking",
@@ -80,9 +84,11 @@ public final class TriggerBotHack extends Hack
 		setCategory(Category.COMBAT);
 		
 		addSetting(range);
+		addSetting(rangeMode);
 		addSetting(speed);
 		addSetting(speedRandMS);
 		addSetting(attackSwing);
+		addSetting(waitForRotPacket);
 		addSetting(attackWhileBlocking);
 		addSetting(simulateMouseClick);
 		
@@ -149,11 +155,18 @@ public final class TriggerBotHack extends Hack
 			return;
 		
 		Entity target = hit.getEntity();
-		if(!isCorrectEntity(target))
+		if(!EntityUtils.IS_ATTACKABLE_MELEE.test(target)
+			|| !entityFilters.testOne(target))
 			return;
 		
-		if(!RotationUtils.isFacingBoxServerSide(target.getBoundingBox(),
-			range.getValue()))
+		Vec3 hitPoint = waitForRotPacket.isChecked()
+			? RotationUtils.raycastBox(RotationUtils.getLastReportedRotation(),
+				target.getBoundingBox())
+			: hit.getLocation();
+		if(hitPoint == null)
+			return;
+		
+		if(rangeMode.getDistanceSq(target, hitPoint) > range.getValueSq())
 			return;
 		
 		WURST.getHax().autoSwordHack.setSlot(target);
@@ -170,16 +183,5 @@ public final class TriggerBotHack extends Hack
 		}
 		
 		speed.resetTimer(speedRandMS.getValue());
-	}
-	
-	private boolean isCorrectEntity(Entity entity)
-	{
-		if(!EntityUtils.IS_ATTACKABLE_MELEE.test(entity))
-			return false;
-		
-		if(EntityUtils.distanceToHitboxSq(entity) > range.getValueSq())
-			return false;
-		
-		return entityFilters.testOne(entity);
 	}
 }

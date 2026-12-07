@@ -78,13 +78,18 @@ public enum RotationUtils
 		return getLastReportedRotation().getAngleTo(needed);
 	}
 	
+	public static Rotation getClientRotation()
+	{
+		LocalPlayer player = MC.player;
+		return new Rotation(player.getYRot(), player.getXRot());
+	}
+	
 	public static Rotation getLastReportedRotation()
 	{
 		LocalPlayer player = MC.player;
 		
 		// lastYaw/Pitch do not get updated when the player is in a vehicle
-		return player.isPassenger()
-			? new Rotation(player.getYRot(), player.getXRot())
+		return player.isPassenger() ? getClientRotation()
 			: new Rotation(player.yRotLast, player.xRotLast);
 	}
 	
@@ -95,18 +100,22 @@ public enum RotationUtils
 	}
 	
 	/**
-	 * Returns true if the last sent rotation has the player already facing the
-	 * given box. Falls back to current-tick rotation while riding.
-	 *
-	 * Even though vanilla clients can send an attack before the rotation that
-	 * makes it possible, older anti-cheats like NoCheat+ flag that case.
+	 * Casts a ray from the player's eye position along the given rotation and
+	 * returns the point where it first intersects the given box, the player's
+	 * eye position if it is inside the box, or <code>null</code> if the ray
+	 * misses.
 	 */
-	public static boolean isFacingBoxServerSide(AABB box, double range)
+	public static Vec3 raycastBox(Rotation rotation, AABB box)
 	{
 		Vec3 start = MC.player.getEyePosition();
-		Vec3 end =
-			start.add(getLastReportedRotation().toLookVec().scale(range));
-		return box.contains(start) || box.clip(start, end).isPresent();
+		if(box.contains(start))
+			return start;
+		
+		Vec3 center = box.getCenter();
+		double maxDist = start.distanceTo(center)
+			+ center.distanceTo(box.getMaxPosition()) + 1;
+		Vec3 end = start.add(rotation.toLookVec().scale(maxDist));
+		return box.clip(start, end).orElse(null);
 	}
 	
 	/**

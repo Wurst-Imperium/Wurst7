@@ -25,6 +25,7 @@ import net.wurstclient.settings.AimAtSetting;
 import net.wurstclient.settings.AimAtSetting.AimAt;
 import net.wurstclient.settings.AttackPrioritySetting;
 import net.wurstclient.settings.AttackPrioritySetting.AttackPriority;
+import net.wurstclient.settings.AttackSpeedRandomizationSetting;
 import net.wurstclient.settings.AttackSpeedSliderSetting;
 import net.wurstclient.settings.AttackSwingSetting;
 import net.wurstclient.settings.AttackSwingSetting.AttackSwing;
@@ -51,14 +52,8 @@ public final class KillauraHack extends Hack implements UpdateListener,
 	private final AttackSpeedSliderSetting speed =
 		new AttackSpeedSliderSetting();
 	
-	private final SliderSetting speedRandMS =
-		new SliderSetting("Speed randomization",
-			"Helps you bypass anti-cheat plugins by varying the delay between"
-				+ " attacks.\n\n" + "\u00b1100ms is recommended for Vulcan.\n\n"
-				+ "0 (off) is fine for NoCheat+, AAC, Grim, Verus, Spartan, and"
-				+ " vanilla servers.",
-			100, 0, 1000, 50, ValueDisplay.INTEGER.withPrefix("\u00b1")
-				.withSuffix("ms").withLabel(0, "off"));
+	private final AttackSpeedRandomizationSetting speedRandMS =
+		new AttackSpeedRandomizationSetting();
 	
 	private final AttackPrioritySetting priority =
 		AttackPrioritySetting.withoutAngleDistOption(

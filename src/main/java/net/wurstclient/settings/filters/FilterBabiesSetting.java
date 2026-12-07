@@ -7,6 +7,8 @@
  */
 package net.wurstclient.settings.filters;
 
+import java.util.Locale;
+
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.frog.Tadpole;
@@ -22,8 +24,10 @@ public final class FilterBabiesSetting extends EntityFilterCheckbox
 	
 	public FilterBabiesSetting(Hack hack, boolean checked)
 	{
-		this(WText.translated("description.wurst.setting."
-			+ hack.getName().toLowerCase() + ".filter_babies"), checked);
+		this(
+			WText.translated("description.wurst.setting."
+				+ hack.getName().toLowerCase(Locale.ROOT) + ".filter_babies"),
+			checked);
 	}
 	
 	@Override

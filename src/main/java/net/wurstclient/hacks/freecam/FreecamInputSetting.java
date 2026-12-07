@@ -7,6 +7,8 @@
  */
 package net.wurstclient.hacks.freecam;
 
+import java.util.Locale;
+
 import net.wurstclient.settings.EnumSetting;
 import net.wurstclient.util.text.WText;
 
@@ -48,8 +50,8 @@ public final class FreecamInputSetting
 		private ApplyInputTo(String name)
 		{
 			this.name = name;
-			description =
-				WText.translated(TRANSLATION_KEY_PREFIX + name().toLowerCase());
+			description = WText.translated(
+				TRANSLATION_KEY_PREFIX + name().toLowerCase(Locale.ROOT));
 		}
 		
 		@Override

@@ -7,6 +7,7 @@
  */
 package net.wurstclient.hack;
 
+import java.util.Locale;
 import java.util.Objects;
 
 import net.wurstclient.Category;
@@ -28,7 +29,7 @@ public abstract class Hack extends Feature
 	public Hack(String name)
 	{
 		this.name = Objects.requireNonNull(name);
-		description = "description.wurst.hack." + name.toLowerCase();
+		description = "description.wurst.hack." + name.toLowerCase(Locale.ROOT);
 		addPossibleKeybind(name, "Toggle " + name);
 		
 		if(name.contains(" "))

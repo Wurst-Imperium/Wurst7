@@ -63,6 +63,7 @@
     "infinichat.ChatScreenMixin",
     "jesus.BlockStateBaseMixin",
     "liquids.LocalPlayerMixin",
+    "lsd.GameRendererMixin",
     "nameprotect.StringDecomposerMixin",
     "nametags.EntityPortraitWidgetMixin",
     "nametags.EntityRendererMixin",
