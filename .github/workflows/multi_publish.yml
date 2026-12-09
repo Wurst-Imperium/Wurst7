@@ -64,7 +64,7 @@ jobs:
         branch: ${{ fromJson(needs.prepare.outputs.branches) }}
     steps:
     - name: Trigger publish workflow
-      uses: Wurst-Imperium/dispatch-and-wait@v1
+      uses: Wurst-Imperium/dispatch-and-wait@v2
       with:
         token: ${{ github.token }}
         owner: ${{ github.repository_owner }}
@@ -86,7 +86,7 @@ jobs:
     if: ${{ !failure() && !cancelled() && inputs.announce_update }}
     steps:
     - name: Trigger announce workflow
-      uses: Wurst-Imperium/dispatch-and-wait@v1
+      uses: Wurst-Imperium/dispatch-and-wait@v2
       with:
         token: ${{ secrets.WURSTCLIENT_NET_PUBLISH_TOKEN }}
         owner: Wurst-Imperium
@@ -106,7 +106,7 @@ jobs:
     if: ${{ !failure() && !cancelled() && inputs.announce_ports }}
     steps:
     - name: Trigger announce workflow
-      uses: Wurst-Imperium/dispatch-and-wait@v1
+      uses: Wurst-Imperium/dispatch-and-wait@v2
       with:
         token: ${{ secrets.WURSTCLIENT_NET_PUBLISH_TOKEN }}
         owner: Wurst-Imperium
