@@ -28,9 +28,6 @@ on:
         description: "Update WurstClient.net post (only works if there already is one)"
         type: boolean
         default: false
-      distinct_id:
-        type: string
-        required: false
 
 permissions:
   # Needed to push the tag.
@@ -42,9 +39,6 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-
-    - name: Echo distinct ID ${{ inputs.distinct_id }}
-      run: echo ${{ inputs.distinct_id }}
 
     - name: Checkout repository
       uses: actions/checkout@v7
@@ -127,7 +121,7 @@ jobs:
 
     - name: Trigger website update
       if: ${{ inputs.update_website }}
-      uses: Wurst-Imperium/dispatch-and-wait@v1
+      uses: Wurst-Imperium/dispatch-and-wait@v2
       with:
         token: ${{ secrets.WURSTCLIENT_NET_PUBLISH_TOKEN }}
         owner: Wurst-Imperium
