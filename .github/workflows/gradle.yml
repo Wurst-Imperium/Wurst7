@@ -96,9 +96,7 @@ jobs:
         echo "</details>" >> $GITHUB_STEP_SUMMARY
 
     - name: Install Mesa Vulkan drivers
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y mesa-vulkan-drivers
+      uses: Wurst-Imperium/install-mesa-vulkan-drivers@v1
 
     - name: Run client gametests
       timeout-minutes: 10
