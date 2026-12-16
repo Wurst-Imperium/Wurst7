@@ -49,7 +49,7 @@ public enum WurstClient
 	public static IMinecraft IMC;
 	
 	public static final String VERSION = "7.58";
-	public static final String MC_VERSION = "26.4.1-rc-3";
+	public static final String MC_VERSION = "26.4.1-rc-4";
 	
 	private PlausibleAnalytics plausible;
 	private EventManager eventManager;
