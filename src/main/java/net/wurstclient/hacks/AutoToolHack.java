@@ -7,28 +7,22 @@
  */
 package net.wurstclient.hacks;
 
-import java.util.Optional;
+import java.util.OptionalDouble;
 import java.util.OptionalInt;
 import java.util.stream.IntStream;
 
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder.Reference;
-import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.wurstclient.Category;
 import net.wurstclient.SearchTags;
-import net.wurstclient.WurstClient;
 import net.wurstclient.events.BlockBreakingProgressListener;
 import net.wurstclient.events.UpdateListener;
 import net.wurstclient.hack.Hack;
@@ -38,6 +32,7 @@ import net.wurstclient.settings.SliderSetting;
 import net.wurstclient.settings.SliderSetting.ValueDisplay;
 import net.wurstclient.util.BlockUtils;
 import net.wurstclient.util.InventoryUtils;
+import net.wurstclient.util.ItemUtils;
 
 @SearchTags({"auto tool", "AutoSwitch", "auto switch"})
 public final class AutoToolHack extends Hack
@@ -192,23 +187,13 @@ public final class AutoToolHack extends Hack
 	private float getMiningSpeed(ItemStack stack, BlockState state)
 	{
 		float speed = stack.getDestroySpeed(state);
+		if(speed <= 1)
+			return speed;
 		
-		if(speed > 1)
-		{
-			RegistryAccess drm = WurstClient.MC.level.registryAccess();
-			Registry<Enchantment> registry =
-				drm.lookupOrThrow(Registries.ENCHANTMENT);
-			
-			Optional<Reference<Enchantment>> efficiency =
-				registry.get(Enchantments.EFFICIENCY);
-			int effLvl = efficiency.map(entry -> EnchantmentHelper
-				.getItemEnchantmentLevel(entry, stack)).orElse(0);
-			
-			if(effLvl > 0 && !stack.isEmpty())
-				speed += effLvl * effLvl + 1;
-		}
-		
-		return speed;
+		OptionalDouble efficiency = ItemUtils.calculateModifiedAttribute(stack,
+			Attributes.MINING_EFFICIENCY, EquipmentSlot.MAINHAND);
+		return speed + (float)efficiency.orElseGet(() -> MC.player
+			.getAttributeBaseValue(Attributes.MINING_EFFICIENCY));
 	}
 	
 	private boolean isDamageable(ItemStack stack)
