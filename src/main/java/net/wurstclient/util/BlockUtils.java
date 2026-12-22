@@ -26,7 +26,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.wurstclient.WurstClient;
 
@@ -133,7 +132,7 @@ public enum BlockUtils
 	
 	public static boolean canBeClicked(BlockPos pos)
 	{
-		return getOutlineShape(pos) != Shapes.empty();
+		return !getOutlineShape(pos).isEmpty();
 	}
 	
 	public static boolean isOpaqueFullCube(BlockPos pos)
