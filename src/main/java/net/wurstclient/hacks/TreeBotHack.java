@@ -94,6 +94,8 @@ public final class TreeBotHack extends Hack
 	@Override
 	protected void onEnable()
 	{
+		WURST.getHax().autoToolHack.setEnabled(false);
+		
 		treeFinder = new TreeFinder();
 		
 		EVENTS.add(UpdateListener.class, this);

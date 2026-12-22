@@ -98,6 +98,7 @@ public final class TunnellerHack extends Hack
 	protected void onEnable()
 	{
 		WURST.getHax().autoMineHack.setEnabled(false);
+		WURST.getHax().autoToolHack.setEnabled(false);
 		WURST.getHax().excavatorHack.setEnabled(false);
 		WURST.getHax().fightBotHack.setEnabled(false);
 		WURST.getHax().followHack.setEnabled(false);
@@ -155,9 +156,8 @@ public final class TunnellerHack extends Hack
 	public void onUpdate()
 	{
 		HackList hax = WURST.getHax();
-		Hack[] incompatibleHax = {hax.autoSwitchHack, hax.autoToolHack,
-			hax.autoWalkHack, hax.blinkHack, hax.flightHack,
-			hax.scaffoldWalkHack, hax.sneakHack};
+		Hack[] incompatibleHax = {hax.autoSwitchHack, hax.autoWalkHack,
+			hax.blinkHack, hax.flightHack, hax.scaffoldWalkHack, hax.sneakHack};
 		for(Hack hack : incompatibleHax)
 			hack.setEnabled(false);
 		

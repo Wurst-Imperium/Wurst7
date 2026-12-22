@@ -73,6 +73,10 @@ public final class AutoToolHack extends Hack
 	@Override
 	protected void onEnable()
 	{
+		WURST.getHax().autoLibrarianHack.setEnabled(false);
+		WURST.getHax().treeBotHack.setEnabled(false);
+		WURST.getHax().tunnellerHack.setEnabled(false);
+		
 		EVENTS.add(BlockBreakingProgressListener.class, this);
 		EVENTS.add(UpdateListener.class, this);
 		prevSelectedSlot = -1;

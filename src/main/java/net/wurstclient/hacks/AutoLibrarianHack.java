@@ -137,6 +137,8 @@ public final class AutoLibrarianHack extends Hack
 	@Override
 	protected void onEnable()
 	{
+		WURST.getHax().autoToolHack.setEnabled(false);
+		
 		EVENTS.add(UpdateListener.class, this);
 		EVENTS.add(RenderListener.class, this);
 	}
