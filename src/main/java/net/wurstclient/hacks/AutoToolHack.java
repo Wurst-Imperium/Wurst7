@@ -19,7 +19,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.wurstclient.Category;
 import net.wurstclient.SearchTags;
@@ -106,17 +105,21 @@ public final class AutoToolHack extends Hack
 	@Override
 	public void onUpdate()
 	{
-		if(prevSelectedSlot == -1 || MC.gameMode.isDestroying())
-			return;
-		
-		if(MC.hitResult instanceof BlockHitResult hit
-			&& hit.getType() == HitResult.Type.BLOCK)
+		if(prevSelectedSlot == -1 || isMining())
 			return;
 		
 		if(switchBack.isChecked())
 			MC.player.getInventory().setSelectedSlot(prevSelectedSlot);
 		
 		prevSelectedSlot = -1;
+	}
+	
+	private boolean isMining()
+	{
+		// Keep the tool through instant breaks and the delay between blocks
+		return MC.gameMode.isDestroying()
+			|| MC.options.keyAttack.isDown() && MC.hitResult != null
+				&& MC.hitResult.getType() == HitResult.Type.BLOCK;
 	}
 	
 	public void equipIfEnabled(BlockPos pos)
