@@ -139,6 +139,9 @@ public final class AutoToolHack extends Hack
 			|| player.isUsingItem())
 			return;
 		
+		if(BlockUtils.isUnbreakable(pos))
+			return;
+		
 		ItemStack heldItem = player.getMainHandItem();
 		boolean heldItemDamageable = isDamageable(heldItem);
 		if(heldItemDamageable && isTooDamaged(heldItem, repairMode))
