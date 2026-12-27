@@ -91,7 +91,7 @@ public final class FastBreakHack extends Hack
 		if(legitMode.isChecked())
 			return;
 		
-		if(MC.gameMode.destroyProgress >= 1)
+		if(!MC.gameMode.isDestroying())
 			return;
 		
 		BlockPos blockPos = event.getBlockPos();
