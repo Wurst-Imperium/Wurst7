@@ -22,7 +22,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.wurstclient.Category;
 import net.wurstclient.SearchTags;
-import net.wurstclient.events.BlockBreakingProgressListener;
 import net.wurstclient.events.UpdateListener;
 import net.wurstclient.hack.Hack;
 import net.wurstclient.mixinterface.IMultiPlayerGameMode;
@@ -34,8 +33,7 @@ import net.wurstclient.util.InventoryUtils;
 import net.wurstclient.util.ItemUtils;
 
 @SearchTags({"auto tool", "AutoSwitch", "auto switch"})
-public final class AutoToolHack extends Hack
-	implements BlockBreakingProgressListener, UpdateListener
+public final class AutoToolHack extends Hack implements UpdateListener
 {
 	private final CheckboxSetting useSwords = new CheckboxSetting("Use swords",
 		"Uses swords to break leaves, cobwebs, etc.", false);
@@ -77,23 +75,19 @@ public final class AutoToolHack extends Hack
 		WURST.getHax().treeBotHack.setEnabled(false);
 		WURST.getHax().tunnellerHack.setEnabled(false);
 		
-		EVENTS.add(BlockBreakingProgressListener.class, this);
 		EVENTS.add(UpdateListener.class, this);
 	}
 	
 	@Override
 	protected void onDisable()
 	{
-		EVENTS.remove(BlockBreakingProgressListener.class, this);
 		EVENTS.remove(UpdateListener.class, this);
 		restoreSlot();
 	}
 	
-	@Override
-	public void onBlockBreakingProgress(BlockBreakingProgressEvent event)
+	public void equipIfEnabled(BlockPos pos)
 	{
-		BlockPos pos = event.getBlockPos();
-		if(!BlockUtils.canBeClicked(pos))
+		if(!isEnabled() || !BlockUtils.canBeClicked(pos))
 			return;
 		
 		Inventory inventory = MC.player.getInventory();
@@ -109,6 +103,9 @@ public final class AutoToolHack extends Hack
 			originalSlot = slotBefore;
 		
 		lastToolSlot = slotAfter;
+		
+		// Needed for blocks that break instantly
+		MC.gameMode.ensureHasSentCarriedItem();
 	}
 	
 	@Override
@@ -136,15 +133,6 @@ public final class AutoToolHack extends Hack
 		return MC.gameMode.isDestroying()
 			|| MC.options.keyAttack.isDown() && MC.hitResult != null
 				&& MC.hitResult.getType() == HitResult.Type.BLOCK;
-	}
-	
-	public void equipIfEnabled(BlockPos pos)
-	{
-		if(!isEnabled())
-			return;
-		
-		equipBestTool(pos, useSwords.isChecked(), useHands.isChecked(),
-			repairMode.getValueI());
 	}
 	
 	public void equipBestTool(BlockPos pos, boolean useSwords, boolean useHands,

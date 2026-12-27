@@ -93,8 +93,6 @@ public final class AutoMineHack extends Hack
 			return;
 		}
 		
-		WURST.getHax().autoToolHack.equipIfEnabled(pos);
-		
 		if(MC.player.isUsingItem())
 			// This case doesn't cancel block breaking in vanilla Minecraft.
 			return;

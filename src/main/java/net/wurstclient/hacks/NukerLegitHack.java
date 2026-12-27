@@ -172,8 +172,6 @@ public final class NukerLegitHack extends Hack
 			return true;
 		}
 		
-		WURST.getHax().autoToolHack.equipIfEnabled(params.pos());
-		
 		if(MC.player.isUsingItem())
 			// This case doesn't cancel block breaking in vanilla Minecraft.
 			return true;
