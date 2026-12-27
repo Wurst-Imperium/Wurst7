@@ -52,6 +52,7 @@
     "barrieresp.ClientLevelMixin",
     "cameradistance.CameraMixin",
     "cameranoclip.CameraMixin",
+    "fastbreak.MultiPlayerGameModeMixin",
     "flight.LivingEntityMixin",
     "flight.PlayerMixin",
     "freecam.CameraMixin",

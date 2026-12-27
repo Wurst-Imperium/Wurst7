@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -33,7 +32,6 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.wurstclient.event.EventManager;
-import net.wurstclient.events.BlockBreakingProgressListener.BlockBreakingProgressEvent;
 import net.wurstclient.events.PlayerAttacksEntityListener.PlayerAttacksEntityEvent;
 import net.wurstclient.events.StopUsingItemListener.StopUsingItemEvent;
 import net.wurstclient.mixinterface.IMultiPlayerGameMode;
@@ -44,17 +42,6 @@ public abstract class MultiPlayerGameModeMixin implements IMultiPlayerGameMode
 	@Shadow
 	@Final
 	private Minecraft minecraft;
-	
-	@Inject(
-		method = "continueDestroyBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z",
-		at = @At(value = "INVOKE",
-			target = "Lnet/minecraft/client/player/LocalPlayer;getId()I",
-			ordinal = 0))
-	private void onContinueDestroyBlock(BlockPos pos, Direction direction,
-		CallbackInfoReturnable<Boolean> cir)
-	{
-		EventManager.fire(new BlockBreakingProgressEvent(pos, direction));
-	}
 	
 	@Inject(
 		method = "releaseUsingItem(Lnet/minecraft/world/entity/player/Player;)V",

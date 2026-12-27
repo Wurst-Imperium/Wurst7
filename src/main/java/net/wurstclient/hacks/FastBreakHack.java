@@ -15,7 +15,6 @@ import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket.Action;
 import net.wurstclient.Category;
 import net.wurstclient.SearchTags;
-import net.wurstclient.events.BlockBreakingProgressListener;
 import net.wurstclient.events.UpdateListener;
 import net.wurstclient.hack.Hack;
 import net.wurstclient.settings.CheckboxSetting;
@@ -26,8 +25,7 @@ import net.wurstclient.util.BlockUtils;
 @SearchTags({"FastMine", "SpeedMine", "SpeedyGonzales", "fast break",
 	"fast mine", "speed mine", "speedy gonzales", "NoBreakDelay",
 	"no break delay"})
-public final class FastBreakHack extends Hack
-	implements UpdateListener, BlockBreakingProgressListener
+public final class FastBreakHack extends Hack implements UpdateListener
 {
 	private final SliderSetting activationChance = new SliderSetting(
 		"Activation chance",
@@ -68,14 +66,12 @@ public final class FastBreakHack extends Hack
 	protected void onEnable()
 	{
 		EVENTS.add(UpdateListener.class, this);
-		EVENTS.add(BlockBreakingProgressListener.class, this);
 	}
 	
 	@Override
 	protected void onDisable()
 	{
 		EVENTS.remove(UpdateListener.class, this);
-		EVENTS.remove(BlockBreakingProgressListener.class, this);
 		lastBlockPos = null;
 	}
 	
@@ -85,16 +81,14 @@ public final class FastBreakHack extends Hack
 		MC.gameMode.destroyDelay = 0;
 	}
 	
-	@Override
-	public void onBlockBreakingProgress(BlockBreakingProgressEvent event)
+	public void onContinueDestroyBlock(BlockPos blockPos, Direction direction)
 	{
-		if(legitMode.isChecked())
+		if(!isEnabled() || legitMode.isChecked())
 			return;
 		
 		if(!MC.gameMode.isDestroying())
 			return;
 		
-		BlockPos blockPos = event.getBlockPos();
 		if(!blockPos.equals(lastBlockPos))
 		{
 			lastBlockPos = blockPos;
@@ -109,7 +103,6 @@ public final class FastBreakHack extends Hack
 			return;
 		
 		Action action = ServerboundPlayerActionPacket.Action.STOP_DESTROY_BLOCK;
-		Direction direction = event.getDirection();
 		IMC.getGameMode().sendPlayerActionC2SPacket(action, blockPos,
 			direction);
 	}
