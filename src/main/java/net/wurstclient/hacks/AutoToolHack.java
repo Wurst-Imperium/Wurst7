@@ -56,7 +56,7 @@ public final class AutoToolHack extends Hack
 			+ " previously selected slot.",
 		false);
 	
-	private int prevSelectedSlot;
+	private int prevSelectedSlot = -1;
 	
 	public AutoToolHack()
 	{
@@ -78,7 +78,6 @@ public final class AutoToolHack extends Hack
 		
 		EVENTS.add(BlockBreakingProgressListener.class, this);
 		EVENTS.add(UpdateListener.class, this);
-		prevSelectedSlot = -1;
 	}
 	
 	@Override
@@ -86,6 +85,7 @@ public final class AutoToolHack extends Hack
 	{
 		EVENTS.remove(BlockBreakingProgressListener.class, this);
 		EVENTS.remove(UpdateListener.class, this);
+		restoreSlot();
 	}
 	
 	@Override
@@ -105,10 +105,16 @@ public final class AutoToolHack extends Hack
 	@Override
 	public void onUpdate()
 	{
-		if(prevSelectedSlot == -1 || isMining())
+		if(!isMining())
+			restoreSlot();
+	}
+	
+	private void restoreSlot()
+	{
+		if(prevSelectedSlot == -1)
 			return;
 		
-		if(switchBack.isChecked())
+		if(switchBack.isChecked() && MC.player != null)
 			MC.player.getInventory().setSelectedSlot(prevSelectedSlot);
 		
 		prevSelectedSlot = -1;
