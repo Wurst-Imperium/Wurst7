@@ -135,7 +135,8 @@ public final class AutoToolHack extends Hack
 		int repairMode)
 	{
 		LocalPlayer player = MC.player;
-		if(player.getAbilities().instabuild || player.isUsingItem())
+		if(player.getAbilities().instabuild || player.isSpectator()
+			|| player.isUsingItem())
 			return;
 		
 		ItemStack heldItem = player.getMainHandItem();
