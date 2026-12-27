@@ -364,8 +364,6 @@ public final class TunnellerHack extends Hack
 				return;
 			}
 			
-			WURST.getHax().autoToolHack.equipBestTool(currentBlock, false, true,
-				0);
 			breakBlock(currentBlock);
 			
 			if(MC.player.getAbilities().instabuild
@@ -477,10 +475,7 @@ public final class TunnellerHack extends Hack
 			if(BlockUtils.getState(pos).canBeReplaced())
 				placeBlockSimple(pos);
 			else
-			{
-				WURST.getHax().autoToolHack.equipBestTool(pos, false, true, 0);
 				breakBlock(pos);
-			}
 		}
 		
 		private boolean equipSolidBlock(BlockPos pos)
@@ -815,6 +810,8 @@ public final class TunnellerHack extends Hack
 	
 	private boolean breakBlock(BlockPos pos)
 	{
+		WURST.getHax().autoToolHack.equipBestTool(pos, false, true, 0);
+		
 		Direction[] sides = Direction.values();
 		
 		Vec3 eyesPos = MC.player.getEyePosition();
