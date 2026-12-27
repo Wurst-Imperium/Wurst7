@@ -56,7 +56,8 @@ public final class AutoToolHack extends Hack
 			+ " previously selected slot.",
 		false);
 	
-	private int prevSelectedSlot = -1;
+	private int originalSlot = -1;
+	private int lastToolSlot;
 	
 	public AutoToolHack()
 	{
@@ -95,11 +96,19 @@ public final class AutoToolHack extends Hack
 		if(!BlockUtils.canBeClicked(pos))
 			return;
 		
-		if(prevSelectedSlot == -1)
-			prevSelectedSlot = MC.player.getInventory().getSelectedSlot();
+		Inventory inventory = MC.player.getInventory();
+		int slotBefore = inventory.getSelectedSlot();
+		if(slotBefore != lastToolSlot)
+			originalSlot = -1;
 		
 		equipBestTool(pos, useSwords.isChecked(), useHands.isChecked(),
 			repairMode.getValueI());
+		
+		int slotAfter = inventory.getSelectedSlot();
+		if(slotAfter != slotBefore && originalSlot == -1)
+			originalSlot = slotBefore;
+		
+		lastToolSlot = slotAfter;
 	}
 	
 	@Override
@@ -111,13 +120,14 @@ public final class AutoToolHack extends Hack
 	
 	private void restoreSlot()
 	{
-		if(prevSelectedSlot == -1)
-			return;
+		if(originalSlot != -1 && switchBack.isChecked() && MC.player != null)
+		{
+			Inventory inventory = MC.player.getInventory();
+			if(inventory.getSelectedSlot() == lastToolSlot)
+				inventory.setSelectedSlot(originalSlot);
+		}
 		
-		if(switchBack.isChecked() && MC.player != null)
-			MC.player.getInventory().setSelectedSlot(prevSelectedSlot);
-		
-		prevSelectedSlot = -1;
+		originalSlot = -1;
 	}
 	
 	private boolean isMining()
