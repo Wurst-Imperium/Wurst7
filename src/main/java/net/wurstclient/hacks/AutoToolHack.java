@@ -36,23 +36,17 @@ import net.wurstclient.util.ItemUtils;
 public final class AutoToolHack extends Hack implements UpdateListener
 {
 	private final CheckboxSetting useSwords = new CheckboxSetting("Use swords",
-		"Uses swords to break leaves, cobwebs, etc.", false);
+		"description.wurst.setting.autotool.use_swords", false);
 	
 	private final CheckboxSetting useHands = new CheckboxSetting("Use hands",
-		"Uses an empty hand or a non-damageable item when no applicable tool is"
-			+ " found.",
-		true);
+		"description.wurst.setting.autotool.use_hands", true);
 	
 	private final SliderSetting repairMode = new SliderSetting("Repair mode",
-		"Prevents tools from being used when their durability reaches the given"
-			+ " threshold, so you can repair them before they break.\n"
-			+ "Can be adjusted from 0 (off) to 100 remaining uses.",
-		0, 0, 100, 1, ValueDisplay.INTEGER.withLabel(0, "off"));
+		"description.wurst.setting.autotool.repair_mode", 0, 0, 100, 1,
+		ValueDisplay.INTEGER.withLabel(0, "off"));
 	
 	private final CheckboxSetting switchBack = new CheckboxSetting(
-		"Switch back", "After using a tool, automatically switches back to the"
-			+ " previously selected slot.",
-		false);
+		"Switch back", "description.wurst.setting.autotool.switch_back", false);
 	
 	private int originalSlot = -1;
 	private int lastToolSlot;
